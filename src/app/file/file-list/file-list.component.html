@@ -1,0 +1,24 @@
+<div class="list-container">
+  <h2 class="title">Uploaded Files</h2>
+
+  <button class="add-btn" routerLink="/upload">+ Add</button>
+
+  <div class="card-container">
+    <div class="file-card" *ngFor="let file of files">
+      <div class="file-thumb" *ngIf="file.fileType.startsWith('image/'); else pdfIcon">
+        <img [src]="'http://localhost:8080/uploads/' + file.originalName" alt="File" />
+      </div>
+
+      <ng-template #pdfIcon>
+        <div class="pdf-icon">📄</div>
+      </ng-template>
+
+      <div class="file-info">
+        <h3>{{ file.originalName }}</h3>
+        <p><b>Type:</b> {{ file.fileType }}</p>
+        <p><b>Size:</b> {{ (file.fileSize / 1024).toFixed(2) }} KB</p>
+        <p><b>Uploaded:</b> {{ file.uploadTime | date: 'short' }}</p>
+      </div>
+    </div>
+  </div>
+</div>
